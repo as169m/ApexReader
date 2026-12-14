@@ -1,0 +1,2829 @@
+# Apex Reader – Advanced PDF & EPUB eBook Reader for Android
+
+## 1. Role and project objective
+
+Act as a Principal Software Architect, Senior Android Developer, Kotlin Engineer, Jetpack Compose Specialist, EPUB Rendering Specialist, PDF Rendering Engineer, Animation Engineer, Accessibility Specialist and Professional UI/UX Designer.
+
+Design and develop a complete, production-ready native Android application named **Apex Reader – PDF & EPUB Book Reader**.
+
+Tagline:
+
+**Every Book. Every Page. Your World.**
+
+Build a premium eBook reading application inspired by the best reading experiences of:
+
+- Amazon Kindle
+- Apple Books
+- Moon+ Reader
+- ReadEra
+- Google Play Books
+- Lithium EPUB Reader
+- KOReader
+- PocketBook Reader
+- FBReader
+- Librera Reader
+
+The application must provide an immersive physical-book-like reading experience with realistic page-turning animations, an organized personal library, customizable reading settings, bookmarks, highlights, notes and reading statistics.
+
+Primary objectives:
+
+- PDF reading
+- EPUB 2 and EPUB 3 reading
+- Realistic animated page turning
+- Personal book library
+- Bookshelf organization
+- Automatic reading progress
+- Bookmarks
+- Highlights and annotations
+- Customizable typography
+- Reading themes
+- Text-to-speech
+- Full-text search
+- Dictionary integration
+- Reading goals
+- Reading statistics
+- Offline operation
+- Encrypted backup and restoration
+
+The application must not require:
+
+- Mandatory registration
+- Mandatory cloud backend
+- Paid reading APIs
+- Internet connectivity for ordinary reading
+- Advertisements
+- Mandatory subscriptions
+
+Do not build a React website, PWA, Flutter application or simulated reader.
+
+Generate a genuine native Android Studio project using Kotlin.
+
+---
+
+## 2. Technology stack
+
+Use:
+
+- Kotlin
+- Native Android SDK
+- Jetpack Compose
+- Material Design 3
+- Clean Architecture
+- MVVM
+- Hilt dependency injection
+- Room SQLite
+- Jetpack DataStore
+- Kotlin Coroutines
+- Kotlin Flow
+- Kotlin Serialization
+- Navigation Compose
+- Paging 3
+- Storage Access Framework
+- Android PdfRenderer
+- Readium Kotlin Toolkit or another validated EPUB rendering engine
+- Maintained PDFium-based rendering where required
+- Android-compatible PDF text extraction library
+- Compose Canvas
+- Custom page-turn animation engine
+- Android TextToSpeech
+- Android MediaSession where appropriate for audiobook-like reading
+- Android Keystore
+- BiometricPrompt
+- WorkManager
+- Jetpack Glance
+- Coil image loading
+- ML Kit OCR as an optional feature
+- JUnit
+- MockK
+- Turbine
+- Compose UI Testing
+- Gradle Kotlin DSL
+- Gradle Version Catalog
+
+Platform requirements:
+
+- Minimum Android: Android 10, API 29
+- Compile SDK: Latest stable compatible SDK
+- Target SDK: Current stable distribution-compatible SDK
+- Application language: Kotlin
+- Build system: Gradle
+- Proposed package: space.apexvision.reader
+- Initial test device: OnePlus Nord CE 2
+
+Before choosing dependencies:
+
+- Verify current stable versions.
+- Verify Android SDK compatibility.
+- Verify maintenance status.
+- Review licences.
+- Review known security vulnerabilities.
+- Check compatibility between Kotlin, Compose, AGP and Gradle.
+
+Do not invent Maven dependency coordinates.
+
+Do not assume desktop Java libraries are compatible with Android.
+
+---
+
+## 3. Apex Core SDK integration
+
+Inspect the existing Apex Core SDK if available.
+
+Reuse compatible modules for:
+
+- Common utilities
+- Design system
+- Themes
+- Secure storage
+- Database infrastructure
+- File management
+- Notifications
+- Background jobs
+- Backup and restoration
+- Secure IPC
+- Application registry
+- Capability authorization
+- Logging
+- Diagnostics
+
+If Apex Core SDK is unavailable, implement lightweight standalone adapters.
+
+The reader must work independently of all other Apex applications.
+
+---
+
+## 4. Supported book formats
+
+Primary formats:
+
+- PDF
+- EPUB 2
+- EPUB 3
+
+Additional optional formats:
+
+- TXT
+- Markdown
+- HTML
+- FB2
+- CBZ
+- CBR where a compatible archive library is available
+
+Evaluate MOBI and AZW compatibility as future features.
+
+Do not claim support for a format before implementing and testing its parser.
+
+Support:
+
+- DRM-free publications
+- Authorized password-protected PDFs
+- EPUB fixed-layout publications where supported
+- EPUB reflowable publications
+- Illustrated books
+- Comics
+- Technical documentation
+- Educational textbooks
+- Scanned PDF books
+
+Do not implement DRM circumvention.
+
+Do not bypass Kindle, Adobe or other protected eBook systems.
+
+---
+
+## 5. Core reading architecture
+
+Create separate reader engines.
+
+Components:
+
+- BookImportEngine
+- BookMetadataExtractor
+- BookCoverExtractor
+- BookLibraryEngine
+- PdfReadingEngine
+- EpubReadingEngine
+- TextReadingEngine
+- ReaderPaginationEngine
+- PageTurnAnimationEngine
+- ReaderGestureManager
+- ReadingPositionManager
+- ReadingSessionManager
+- BookmarkEngine
+- HighlightEngine
+- AnnotationEngine
+- BookSearchEngine
+- DictionaryEngine
+- TextToSpeechEngine
+- ReadingStatisticsEngine
+- BookCollectionEngine
+- BackupEngine
+- ReaderThemeEngine
+
+Create a common reader interface providing:
+
+- Open publication
+- Close publication
+- Render current location
+- Navigate forward
+- Navigate backward
+- Navigate to location
+- Retrieve table of contents
+- Retrieve reading progress
+- Search text
+- Select text
+- Add annotation
+- Save position
+- Restore position
+
+Do not force PDF and EPUB into an identical pagination implementation.
+
+PDF documents have fixed page layouts.
+
+Reflowable EPUB publications must recalculate pagination when fonts, margins, orientation or screen size change.
+
+---
+
+## 6. First-launch onboarding
+
+Create onboarding screens for:
+
+- Welcome
+- Reading experience introduction
+- Import books
+- Select preferred reading theme
+- Select page-turn animation
+- Select font preferences
+- Configure reading goals
+- Optional application lock
+
+Allow skipping all optional setup.
+
+Do not request broad storage permissions during initial launch.
+
+Request access only when the user imports books or authorizes a folder.
+
+---
+
+## 7. Home dashboard
+
+Create a premium personalized home screen.
+
+Display:
+
+- Continue reading
+- Last opened book
+- Recently added books
+- Recently completed books
+- Favorite books
+- Currently reading
+- Unread books
+- Recommended books from the existing local library
+- Daily reading progress
+- Reading streak
+- Current reading goal
+- Personal collections
+
+Quick actions:
+
+- Add book
+- Import folder
+- Open recent book
+- View library
+- View bookmarks
+- Resume audiobook-style reading
+- View reading statistics
+
+Allow dashboard sections to be reordered or hidden.
+
+Use real library and reading records.
+
+Do not populate the production application with fictional statistics.
+
+---
+
+## 8. Main navigation
+
+Use bottom navigation:
+
+- Home
+- Library
+- Bookmarks
+- Statistics
+- Settings
+
+Additional screens:
+
+- Book Details
+- Reading Screen
+- Collections
+- Highlights
+- Notes
+- Dictionary
+- Text-to-Speech
+- Reading Goals
+- Import Manager
+- Downloads
+- Backup and Restore
+- Theme Studio
+
+Hide ordinary navigation bars while immersive reading mode is active.
+
+---
+
+## 9. Book import manager
+
+Allow adding books through:
+
+- Android file picker
+- Multiple file selection
+- Authorized folder selection
+- Downloads directory selection
+- SD card where supported
+- USB storage where supported
+- Android share menu
+- Open with Apex Reader
+- Apex File Explorer
+- Apex Connect
+- Authorized network storage
+
+Support:
+
+- Single-book import
+- Multiple-book import
+- Recursive folder import
+- Batch import
+- Import progress
+- Duplicate detection
+- Import cancellation
+- Failed import recovery
+
+Provide two import modes:
+
+### Reference mode
+
+Keep books in their original authorized storage location.
+
+### Copy mode
+
+Copy books into the application-managed library.
+
+Clearly explain that deleting a library reference does not necessarily delete the original book file.
+
+Use persistable URI permissions where supported.
+
+Handle unavailable or revoked file access gracefully.
+
+---
+
+## 10. Automatic library discovery
+
+Allow users to authorize specific folders for book discovery.
+
+Example folders:
+
+- Books
+- eBooks
+- Downloads
+- Documents
+- Technical Books
+- Study Materials
+
+Support:
+
+- Manual folder scan
+- Recursive scanning
+- Periodic scan through supported background mechanisms
+- Detect newly added books
+- Detect missing books
+- Detect changed books
+
+Do not scan unrestricted Android storage.
+
+Do not request MANAGE_EXTERNAL_STORAGE for ordinary book imports.
+
+Do not repeatedly import the same publication.
+
+---
+
+## 11. Book metadata extraction
+
+Extract available publication metadata:
+
+- Book title
+- Subtitle
+- Author
+- Publisher
+- Publication date
+- Language
+- ISBN
+- Description
+- Subjects
+- Categories
+- Cover image
+- File format
+- File size
+- Page count where applicable
+- Chapter count
+- Import date
+
+For EPUB, read publication metadata from the EPUB package.
+
+For PDF, read available document metadata.
+
+When metadata is unavailable:
+
+- Use the filename as a fallback title.
+- Generate a neutral cover placeholder.
+- Allow the user to edit metadata.
+
+Do not fabricate author names, ISBNs or publication dates.
+
+---
+
+## 12. Book cover management
+
+Support:
+
+- Extract embedded EPUB cover
+- Use PDF first page as cover
+- Select alternate PDF page
+- Import custom cover image
+- Restore original cover
+- Generate minimalist title-based cover
+
+Provide cover styles:
+
+- Classic book
+- Modern minimal
+- Vintage
+- Dark professional
+- Gradient
+- Author-focused
+- Technical documentation
+
+Cache thumbnails efficiently.
+
+Do not modify the original book file merely to customize its library cover.
+
+---
+
+## 13. Personal library
+
+Create an advanced personal library.
+
+View modes:
+
+- Physical bookshelf
+- Cover grid
+- List
+- Compact list
+- Detailed view
+- Author view
+- Collection view
+
+Filters:
+
+- All books
+- PDF
+- EPUB
+- Unread
+- Currently reading
+- Completed
+- Favorites
+- Recently added
+- Recently opened
+- Archived
+- Downloaded books
+
+Sorting:
+
+- Title
+- Author
+- Date added
+- Last read
+- Reading progress
+- File size
+- Publication year
+- Custom order
+
+Support multi-selection and batch organization.
+
+---
+
+## 14. Realistic bookshelf mode
+
+Create an optional visually realistic bookshelf interface.
+
+Display book covers on horizontal shelves.
+
+Bookshelf styles:
+
+- Classic wooden shelf
+- Dark walnut
+- Modern minimal
+- White contemporary
+- AMOLED black
+- Library-inspired vintage
+- Professional technical bookshelf
+
+Support:
+
+- Adjustable cover size
+- Adjustable shelf spacing
+- Horizontal and vertical navigation
+- Drag-and-drop organization
+- Collection-specific shelves
+- Cover visibility
+- Reading progress indicators
+
+Use efficient rendering and avoid unnecessary 3D effects that consume battery.
+
+---
+
+## 15. Book collections
+
+Allow users to create unlimited custom collections.
+
+Default collections:
+
+- Favorites
+- Currently Reading
+- Completed
+- Read Later
+- Personal Development
+- Business
+- Finance
+- Programming
+- Technology
+- Fiction
+- Nonfiction
+- Education
+- Reference
+- Spirituality
+- Custom
+
+Support:
+
+- Create collection
+- Rename collection
+- Delete collection
+- Assign collection cover
+- Add books
+- Remove books
+- Move books
+- Custom collection order
+
+One book may belong to multiple collections.
+
+Deleting a collection must not automatically delete its books.
+
+---
+
+## 16. Book details screen
+
+Display:
+
+- Large book cover
+- Title
+- Author
+- Description
+- Publication details
+- Format
+- File size
+- Page or chapter count
+- Current progress
+- Last reading position
+- Total reading time
+- Date started
+- Date completed
+- Personal rating
+- Personal review
+- Tags
+- Collections
+- Bookmark count
+- Highlight count
+- Note count
+
+Actions:
+
+- Read book
+- Continue reading
+- Start from beginning
+- Add to favorites
+- Add to collection
+- Edit metadata
+- View bookmarks
+- View highlights
+- View notes
+- Share original book where authorized
+- Export reading notes
+- Archive
+- Remove from library
+
+Require separate confirmation before deleting the actual source file.
+
+---
+
+# READING EXPERIENCE
+
+## 17. Immersive reader screen
+
+Create a distraction-free full-screen reader.
+
+The main reading area should resemble a physical book page.
+
+Provide:
+
+- Hidden system bars where supported
+- Edge-to-edge reading
+- Optional top toolbar
+- Optional bottom toolbar
+- Single-tap toolbar visibility
+- Reading progress footer
+- Page number
+- Chapter title
+- Estimated reading time remaining
+- Battery and clock display as optional controls
+
+Allow every optional reading indicator to be disabled.
+
+The reading screen must remain clean and focused on the book.
+
+---
+
+## 18. Realistic page-turn animation
+
+Implement a genuine interactive page-turn animation system.
+
+The most important signature feature is a physical-book-like page curl.
+
+Support:
+
+- Dragging from the lower-right page corner
+- Dragging from the upper-right page corner
+- Dragging from the left edge to return
+- Horizontal page dragging
+- Tap-to-turn
+- Swipe-to-turn
+
+Animation requirements:
+
+- The page should follow the user's finger.
+- Render a curved folded page surface.
+- Show realistic fold shadows.
+- Show a convincing paper backside.
+- Reveal the next page underneath.
+- Support forward and reverse turning.
+- Allow cancellation midway through a turn.
+- Use gesture distance and velocity to decide completion.
+- Snap back smoothly if the gesture is cancelled.
+- Prevent accidental multiple-page navigation.
+- Preserve text and page alignment.
+
+Use Compose Canvas, custom mesh rendering or a validated OpenGL-based rendering implementation where required.
+
+Create an isolated animation renderer that receives prepared current-page and adjacent-page surfaces.
+
+Pre-render adjacent pages.
+
+Do not reload or parse the complete publication for every animation frame.
+
+Use the EPUB engine's actual page navigation after the animation completes.
+
+Do not implement a simple screen translation and advertise it as realistic page curling.
+
+If true curl rendering cannot be implemented initially, provide a working slide animation and clearly identify page curl as incomplete until it passes its visual and interaction tests.
+
+---
+
+## 19. Page-turn animation styles
+
+Provide selectable transition styles:
+
+1. Realistic 3D Page Curl
+2. Classic Book Flip
+3. Horizontal Slide
+4. Vertical Slide
+5. Fade
+6. Crossfade
+7. Paper Fold
+8. Cover Flow where appropriate
+9. Instant Page Change
+10. Continuous Scroll
+
+Animation settings:
+
+- Animation duration
+- Gesture sensitivity
+- Fold shadow intensity
+- Paper backside appearance
+- Page corner sensitivity
+- Page-turn direction
+- Reduced motion
+- Disable animations
+
+Keep instant page navigation available for accessibility and low-power devices.
+
+---
+
+## 20. Physical book appearance
+
+Provide customizable book page appearance.
+
+Options:
+
+- Paper texture
+- Subtle page grain
+- Page edge shadow
+- Book binding shadow
+- Inner gutter
+- Outer page margin
+- Rounded page corners
+- Page border
+- Slight paper curvature
+- Visible stacked-page edges
+
+Paper styles:
+
+- Clean white
+- Cream paper
+- Classic sepia
+- Vintage parchment
+- Recycled paper
+- Warm ivory
+- Soft gray
+- Dark paper
+- AMOLED black
+
+Textures must remain subtle and must not reduce text readability.
+
+For PDF, visual paper filters should be optional and non-destructive.
+
+---
+
+## 21. Single-page and dual-page reading
+
+Support:
+
+- Single-page portrait reading
+- Single-page landscape reading
+- Dual-page landscape reading
+- Open-book spread
+- Continuous vertical scrolling
+- Continuous horizontal scrolling
+- Chapter-based reading
+- Comic reading
+
+Dual-page mode should resemble an open physical book with a center binding.
+
+Support:
+
+- First-page single cover
+- Correct left and right page order
+- Left-to-right reading
+- Right-to-left reading
+- Configurable gutter
+- Adaptive tablet layout
+
+Handle books with odd page counts correctly.
+
+---
+
+## 22. PDF reader
+
+Implement high-quality PDF reading.
+
+Support:
+
+- Fixed-layout page rendering
+- Pinch-to-zoom
+- Double-tap zoom
+- Pan while zoomed
+- Fit width
+- Fit page
+- Original size
+- Horizontal pagination
+- Vertical continuous scroll
+- Dual-page view
+- Page thumbnails
+- Jump to page
+- PDF outline
+- Embedded links
+- Text selection where supported
+- Text search
+- Password-protected PDF opening using an authorized password
+
+Render pages lazily.
+
+Use tiled rendering or appropriate resolution management for zoomed pages.
+
+Do not load every page into memory.
+
+For scanned PDFs without selectable text, offer optional OCR.
+
+Page-turn gestures must not conflict with panning while zoomed.
+
+---
+
+## 23. EPUB reader
+
+Implement a genuine EPUB reader using a maintained publication engine.
+
+Support:
+
+- EPUB 2
+- EPUB 3
+- Reflowable text
+- Fixed-layout publications where supported
+- Embedded HTML
+- Embedded CSS
+- Embedded fonts
+- Images
+- SVG illustrations
+- Tables
+- Footnotes
+- Chapter navigation
+- Internal links
+- Table of contents
+- Reading direction
+- Vertical writing where supported
+
+Use proper EPUB package parsing and reading order.
+
+Do not simply unzip an EPUB and display all HTML files alphabetically.
+
+Respect the publication's spine, navigation documents and supported layout information.
+
+Disable arbitrary JavaScript and external content loading by default.
+
+---
+
+## 24. EPUB typography customization
+
+Allow full customization for reflowable EPUB books.
+
+Settings:
+
+- Font family
+- Font size
+- Font weight
+- Line height
+- Letter spacing
+- Word spacing
+- Paragraph spacing
+- Paragraph indentation
+- Text alignment
+- Page margins
+- Column count
+- Hyphenation where supported
+- Publisher styles
+- Override publisher styles
+
+Font options:
+
+- Georgia-style serif
+- Literata
+- Bookerly where legally available
+- Merriweather
+- Noto Serif
+- Roboto
+- Open Sans
+- Lora
+- Atkinson Hyperlegible
+- Monospace
+- Custom imported font
+
+Only bundle fonts with appropriate distribution rights.
+
+Support importing compatible TTF and OTF font files.
+
+Changing typography must retain the user's semantic reading position.
+
+Do not reset the user to the beginning of the chapter after changing font size.
+
+---
+
+## 25. Reader themes
+
+Provide at least 15 reading themes:
+
+1. Classic White
+2. Kindle Cream
+3. Warm Sepia
+4. Vintage Paper
+5. Soft Ivory
+6. Dark Charcoal
+7. Midnight AMOLED
+8. Forest Green
+9. Ocean Blue
+10. Lavender
+11. Coffee Brown
+12. Minimal Gray
+13. High Contrast
+14. Eye Comfort Amber
+15. Custom Theme
+
+Custom theme settings:
+
+- Background color
+- Text color
+- Link color
+- Highlight color
+- Selection color
+- Page shadow
+- Paper texture
+- Toolbar appearance
+
+Maintain sufficient contrast for readability.
+
+PDF reading themes may use render filters and must not imply arbitrary text reflow or font replacement.
+
+---
+
+## 26. Brightness and eye-comfort controls
+
+Support:
+
+- In-reader brightness
+- Follow system brightness
+- Night reading mode
+- Warm color overlay
+- Blue-light-reduction-style visual filter
+- Extra dim appearance where supported
+- Automatic theme schedule
+- Sunrise/sunset schedule where configured
+- Keep screen awake while reading
+
+Provide vertical brightness gestures on an optional screen edge.
+
+Do not modify system-wide display settings without appropriate authorization.
+
+Do not claim medical eye-protection benefits.
+
+---
+
+## 27. Reader gesture configuration
+
+Allow configurable touch zones.
+
+Default layout:
+
+- Left screen region: previous page
+- Right screen region: next page
+- Center: show or hide controls
+
+Additional gestures:
+
+- Swipe left: next page
+- Swipe right: previous page
+- Double tap: zoom or configured action
+- Long press: select text
+- Pinch: zoom or font adjustment where appropriate
+- Vertical edge swipe: brightness
+- Volume buttons: optional page navigation while reader is active
+
+Provide a visual touch-zone configuration editor.
+
+Do not globally intercept hardware buttons outside the reader.
+
+Prevent conflicts between text selection, zoom, scrolling and page turns.
+
+---
+
+## 28. Reading navigation
+
+Support:
+
+- Next page
+- Previous page
+- First page
+- Last page
+- Next chapter
+- Previous chapter
+- Jump to page
+- Jump to chapter
+- Progress slider
+- Table of contents
+- Reading location
+- Page thumbnail navigation
+- Navigation history
+- Return to previous reading location
+
+For EPUB, distinguish calculated screen pages from original publication page references.
+
+Do not present reflow-generated page numbers as permanent printed page numbers.
+
+---
+
+## 29. Table of contents
+
+Create a professional chapter navigation drawer.
+
+Support:
+
+- Nested chapters
+- Expandable sections
+- Current chapter indication
+- Chapter completion status
+- Search chapter title
+- Jump to chapter
+- Previous chapter
+- Next chapter
+
+For PDF, use actual embedded outlines where available.
+
+If a PDF has no outline, show page navigation instead of inventing chapter names.
+
+---
+
+## 30. Reading position persistence
+
+Automatically save progress when:
+
+- Page changes
+- Chapter changes
+- Reading session pauses
+- App enters background
+- Reader closes
+- Device rotates
+- Theme changes
+
+For PDF, save:
+
+- Page index
+- Zoom level
+- Scroll position
+- Reading mode
+
+For EPUB, save:
+
+- Publication locator
+- Resource or chapter reference
+- Text progression
+- Text anchor
+- EPUB CFI where supported
+- Publication progression
+
+Use stable semantic locators for EPUB.
+
+Do not rely exclusively on generated page numbers.
+
+Restore the reading position after process termination or application restart.
+
+---
+
+# BOOKMARKS, HIGHLIGHTS AND NOTES
+
+## 31. Bookmarks
+
+Allow adding bookmarks through:
+
+- Toolbar button
+- Tap upper-right page corner
+- Reader menu
+- Selected text action
+
+Bookmark data:
+
+- Book ID
+- Reading locator
+- Page or chapter
+- Bookmark title
+- Selected excerpt
+- Optional note
+- Creation date
+- Bookmark color
+
+Support:
+
+- Multiple bookmarks per book
+- Rename bookmark
+- Delete bookmark
+- Edit bookmark
+- Search bookmarks
+- Filter by book
+- Sort bookmarks
+- Jump directly to bookmark
+
+Display a realistic ribbon bookmark indicator in the page corner.
+
+---
+
+## 32. Text highlighting
+
+Support selectable text highlights for EPUB and compatible PDF text layers.
+
+Highlight colors:
+
+- Yellow
+- Green
+- Blue
+- Pink
+- Orange
+- Purple
+- Custom
+
+Highlight styles:
+
+- Background highlight
+- Underline
+- Strikethrough
+- Colored underline
+
+Support:
+
+- Select text
+- Apply highlight
+- Change color
+- Remove highlight
+- Add note to highlight
+- Copy highlighted text
+- Share selected text
+
+Store stable text anchors.
+
+For PDF, store page-relative coordinates and appropriate text geometry.
+
+Do not store screen pixels as the sole annotation location.
+
+---
+
+## 33. Personal notes
+
+Allow users to add:
+
+- Page notes
+- Chapter notes
+- Highlight-linked notes
+- General book notes
+- Personal reflections
+- Study notes
+- Questions
+- Action items
+
+Provide a dedicated notes editor.
+
+Support:
+
+- Plain text
+- Markdown
+- Tags
+- Search
+- Edit
+- Delete
+- Favorite
+- Export
+
+Keep notes in the local application database by default.
+
+Do not modify original books unnecessarily.
+
+---
+
+## 34. Reading notebook
+
+Create a unified notebook combining:
+
+- Bookmarks
+- Highlights
+- Notes
+- Favorite quotations
+- Dictionary words
+- Reading reflections
+
+Filter by:
+
+- Book
+- Author
+- Collection
+- Date
+- Highlight color
+- Tag
+
+Allow exporting the notebook as:
+
+- TXT
+- Markdown
+- PDF through compatible generation tools
+- JSON
+- CSV where appropriate
+
+Include source book and location references.
+
+Integrate QuickNote, Apex Knowledge Base and Apex PDF Studio.
+
+---
+
+## 35. Vocabulary builder
+
+When reading a book, allow selecting an unfamiliar word.
+
+Actions:
+
+- Look up definition
+- Show pronunciation where available
+- Read word aloud
+- Translate
+- Save vocabulary word
+- Add personal explanation
+- Create flashcard
+
+Vocabulary records:
+
+- Word
+- Meaning
+- Example sentence
+- Source book
+- Source location
+- Date added
+- Review status
+
+Provide:
+
+- Vocabulary list
+- Search
+- Flashcards
+- Review reminders
+- Learned-word tracking
+- Optional spaced repetition
+
+Do not fabricate dictionary definitions when no dictionary or AI provider is available.
+
+---
+
+# SEARCH AND READING ASSISTANCE
+
+## 36. Full-text book search
+
+Support searching:
+
+- Current book
+- Current chapter
+- Entire local library
+- Book title
+- Author
+- Book description
+- Bookmarks
+- Highlights
+- Notes
+
+Search options:
+
+- Exact phrase
+- Case-sensitive search
+- Whole words
+- Previous result
+- Next result
+
+Show result excerpts and source locations.
+
+Use SQLite FTS or another suitable local search implementation.
+
+Index books incrementally.
+
+Do not index protected content without appropriate authorization.
+
+---
+
+## 37. Dictionary integration
+
+Support:
+
+- Imported offline dictionary files where compatible
+- Installed dictionary applications
+- Optional online dictionary provider
+- Apex AI Assistant
+
+Selecting a word should open a compact dictionary popup without leaving the reading position.
+
+Display:
+
+- Word
+- Pronunciation where available
+- Meaning
+- Part of speech
+- Example usage
+- Synonyms where available
+
+Distinguish verified dictionary results from AI-generated explanations.
+
+---
+
+## 38. Translation
+
+Support optional:
+
+- Selected word translation
+- Selected sentence translation
+- Paragraph translation
+- Side-by-side translation
+- Translation popup
+
+Initial languages:
+
+- English
+- Hindi
+- Marathi
+
+Support additional languages when the selected translation engine provides them.
+
+Prefer available on-device translation models.
+
+Do not transmit book content to remote services without user authorization.
+
+---
+
+## 39. Text-to-speech reading
+
+Implement a complete read-aloud mode.
+
+Support:
+
+- Read current page
+- Read current chapter
+- Read from current position
+- Read selected text
+- Continue to next chapter
+- Play
+- Pause
+- Resume
+- Stop
+- Previous paragraph
+- Next paragraph
+
+Settings:
+
+- Voice
+- Language
+- Speech speed
+- Pitch
+- Volume
+- Sentence pause
+- Paragraph pause
+
+Use Android TextToSpeech and installed compatible voices.
+
+Clearly distinguish offline voices from network-dependent voices.
+
+For scanned PDF documents, require OCR before reading aloud.
+
+---
+
+## 40. Audiobook-style player
+
+Convert supported book text into a continuous listening experience.
+
+Provide a dedicated player containing:
+
+- Book cover
+- Book title
+- Current chapter
+- Current sentence or paragraph
+- Play and pause
+- Previous and next section
+- Playback speed
+- Estimated remaining duration
+- Sleep timer
+
+Support:
+
+- Background playback through an appropriate media service
+- Lock-screen media controls
+- Notification controls
+- Bluetooth headset controls where supported
+- Audio focus
+- Resume listening position
+
+Synchronize reading and listening positions where reliable.
+
+Do not describe generated text-to-speech as an original professionally narrated audiobook.
+
+---
+
+## 41. Sleep timer
+
+Support:
+
+- 5 minutes
+- 10 minutes
+- 15 minutes
+- 20 minutes
+- 30 minutes
+- 45 minutes
+- 60 minutes
+- Custom duration
+- End of chapter
+- End of current page where supported
+
+Automatically stop read-aloud playback.
+
+Optionally save position and exit immersive reading mode.
+
+---
+
+## 42. OCR for scanned books
+
+Provide optional OCR processing for image-only PDFs.
+
+Support:
+
+- OCR current page
+- OCR selected pages
+- OCR complete book
+- English
+- Hindi
+- Marathi where supported
+- Additional installed recognition languages
+
+Use local OCR engines where feasible.
+
+Provide:
+
+- Text extraction
+- Searchable OCR index
+- Text-to-speech from OCR
+- Text selection through OCR coordinates where reliable
+
+Clearly identify OCR-derived text.
+
+Do not modify the original book automatically.
+
+---
+
+## 43. Focus reading and speed reading
+
+Provide optional reading modes:
+
+- Distraction-free focus
+- Paragraph focus
+- Line focus
+- Reading ruler
+- Adjustable reading mask
+- RSVP word-by-word reading for compatible extracted text
+- Auto-scroll
+
+Auto-scroll settings:
+
+- Scroll speed
+- Start delay
+- Pause on touch
+- Resume after interaction
+- Stop at chapter boundary
+
+Do not claim speed-reading modes guarantee improved comprehension.
+
+---
+
+# READING STATISTICS AND GOALS
+
+## 44. Reading session tracking
+
+Track:
+
+- Session start
+- Session end
+- Active reading duration
+- Book
+- Start location
+- End location
+- Pages or estimated locations advanced
+- Chapters completed
+
+Exclude periods when the application is in the background.
+
+Use an inactivity timeout to avoid counting abandoned sessions.
+
+Do not equate every page turn with a completed reading page.
+
+---
+
+## 45. Reading statistics dashboard
+
+Display:
+
+- Reading time today
+- Reading time this week
+- Reading time this month
+- Reading time this year
+- Total reading time
+- Books started
+- Books completed
+- Currently reading books
+- Reading streak
+- Longest reading streak
+- Average session duration
+- Favorite genres
+- Most-read authors
+- Reading activity calendar
+
+Charts:
+
+- Daily reading minutes
+- Weekly reading trend
+- Monthly reading trend
+- Books completed by month
+- Reading category distribution
+- Reading calendar heatmap
+
+Use actual session records.
+
+---
+
+## 46. Reading goals
+
+Allow creating goals such as:
+
+- Read 20 minutes daily
+- Read 30 minutes daily
+- Read 10 books per year
+- Complete one book each month
+- Read selected chapters every week
+- Complete a specific book before a date
+
+Support:
+
+- Daily goals
+- Weekly goals
+- Monthly goals
+- Annual goals
+- Book-specific goals
+
+Display goal progress.
+
+Provide optional reminders.
+
+Integrate Apex Planner where installed.
+
+---
+
+## 47. Reading streaks and achievements
+
+Create optional motivational achievements.
+
+Examples:
+
+- First book added
+- First completed book
+- Seven-day reading streak
+- Thirty-day reading streak
+- Ten completed books
+- One hundred reading hours
+- Fifty vocabulary words
+- First reading goal completed
+
+Allow users to disable achievements and gamification.
+
+Do not reset or manipulate records to encourage unnecessary engagement.
+
+---
+
+## 48. Reading journal
+
+Provide a personal reading journal.
+
+Allow users to record:
+
+- Book review
+- Key takeaways
+- Favorite quotation
+- Lessons learned
+- Personal reflection
+- Practical action items
+- Recommendation
+- Rating
+
+Support book completion summaries.
+
+Allow exporting the reading journal to PDF or Markdown.
+
+---
+
+# ADVANCED BOOK FEATURES
+
+## 49. Reading estimate engine
+
+Display:
+
+- Estimated time remaining in chapter
+- Estimated time remaining in book
+- Average reading pace
+- Estimated completion date
+
+Use observed reading behavior and available text-length information.
+
+Clearly label estimates.
+
+Do not claim precise remaining reading time for image-heavy or scanned books.
+
+---
+
+## 50. Footnotes and references
+
+For compatible EPUB publications:
+
+- Open footnote popup
+- Jump to footnote
+- Return to original paragraph
+- View linked references
+- Follow internal links
+
+For PDF, support actual internal link destinations where available.
+
+Maintain navigation history so users can return after following references.
+
+---
+
+## 51. Comic and illustrated book mode
+
+Support compatible PDF, EPUB and CBZ publications.
+
+Features:
+
+- Image-focused reading
+- Fit width
+- Fit height
+- Full-page display
+- Dual-page spreads
+- Left-to-right reading
+- Right-to-left reading
+- Manga mode
+- Vertical scrolling
+- Automatic page orientation
+- Background color
+
+Do not crop content automatically without an accessible reset option.
+
+---
+
+## 52. Technical book reading mode
+
+Create a specialized mode for programming books and technical documentation.
+
+Features:
+
+- Monospace code blocks
+- Horizontal scrolling for long code lines
+- Copy supported code selections
+- Table viewing
+- Diagram zoom
+- Full-screen image viewer
+- Reference bookmarks
+- Code snippet extraction
+- Technical notes
+
+Integrate Apex DevKit, Apex Code Studio and Apex Knowledge Base.
+
+Do not alter code indentation when copying source text.
+
+Warn that PDF text extraction may not preserve code formatting perfectly.
+
+---
+
+## 53. Study mode
+
+Provide an optional study workspace.
+
+Features:
+
+- Reading timer
+- Chapter notes
+- Highlight review
+- Vocabulary review
+- Study goals
+- Flashcards
+- Questions
+- Self-assessment notes
+- Study session history
+
+Integrate Apex Planner for focus sessions.
+
+Integrate Apex AI Assistant for optional quizzes and chapter summaries.
+
+---
+
+## 54. AI reading assistant
+
+Integrate Apex AI Assistant as an optional feature.
+
+Support:
+
+- Summarize current page
+- Summarize chapter
+- Explain selected paragraph
+- Explain difficult concepts
+- Generate study notes
+- Generate flashcards
+- Generate review questions
+- Extract key takeaways
+- Explain programming examples
+- Translate selected text
+- Ask questions about a book
+
+Use actual extracted publication content.
+
+Include book and chapter references.
+
+Do not invent book passages or citations.
+
+Require authorization before sending book text to remote models.
+
+The application must remain fully usable without AI.
+
+---
+
+# LIBRARY MANAGEMENT
+
+## 55. Duplicate detection
+
+Detect duplicate publications through:
+
+- SHA-256 file checksum
+- File size
+- Publication identifier
+- Title and author comparison
+
+Distinguish exact duplicates from potential alternate editions.
+
+Do not automatically delete duplicate books.
+
+Provide a review screen.
+
+---
+
+## 56. Book version management
+
+Support associating different versions of a publication.
+
+Examples:
+
+- PDF edition
+- EPUB edition
+- Revised edition
+- Illustrated edition
+- Different language edition
+
+Do not assume reading locations are directly interchangeable between editions.
+
+Allow manual progress association.
+
+---
+
+## 57. Private library
+
+Create an optional protected book collection.
+
+Support:
+
+- Biometric authentication
+- PIN
+- Application lock
+- Private book visibility
+- Hide covers
+- Hide recent reading history
+- Protected local copies where configured
+
+Use appropriate authenticated encryption for genuinely encrypted private files.
+
+Do not describe merely hidden books as encrypted.
+
+Integrate Apex Vault where available.
+
+---
+
+## 58. Book removal and trash
+
+Provide separate actions:
+
+- Remove from library
+- Archive book
+- Delete imported copy
+- Delete original file where authorized
+
+Use recoverable trash for application-managed copies where possible.
+
+Require confirmation for permanent file deletion.
+
+Preserve notes and reading history unless the user explicitly chooses to remove them.
+
+---
+
+## 59. Library export
+
+Support:
+
+- Book inventory export
+- Reading history export
+- Bookmark export
+- Highlight export
+- Notes export
+- Collection export
+- Reading statistics export
+
+Formats:
+
+- CSV
+- JSON
+- Markdown
+- TXT
+- PDF where implemented
+
+Respect book-content sharing permissions.
+
+---
+
+## 60. Optional online book catalogue
+
+Provide an optional catalogue integration for legitimate freely available books.
+
+Evaluate:
+
+- Project Gutenberg
+- Standard Ebooks
+- Internet Archive resources where legitimately downloadable
+- User-configured OPDS catalogues
+
+Support:
+
+- Search catalogue
+- Book details
+- Download authorized publication
+- Add to library
+- Download progress
+- Verify downloaded file
+
+Do not bundle copyrighted books without appropriate authorization.
+
+Do not download protected books from piracy sources.
+
+Clearly distinguish locally available books from online catalogue entries.
+
+The online catalogue must not be necessary for offline reading.
+
+---
+
+# BACKUP AND SYNCHRONIZATION
+
+## 61. Offline backup
+
+Create encrypted portable backups containing selected:
+
+- Book metadata
+- Collections
+- Reading progress
+- Bookmarks
+- Highlights
+- Notes
+- Vocabulary
+- Reading history
+- Reading goals
+- Themes
+- Settings
+- Actual book files when explicitly selected
+
+Provide:
+
+- Manual backup
+- Scheduled backup where supported
+- Selective backup
+- Backup destination
+- Backup integrity verification
+- Restore preview
+- Merge restoration
+- Replace restoration with confirmation
+
+Do not assume backing up a file reference also backs up the book itself.
+
+---
+
+## 62. Optional synchronization
+
+Provide future optional synchronization between devices.
+
+Support:
+
+- Reading progress
+- Bookmarks
+- Highlights
+- Notes
+- Collections
+- Reading statistics
+- Settings
+
+Possible synchronization providers:
+
+- Apex Connect
+- Apex Backup
+- User-authorized WebDAV
+- Optional self-hosted backend
+
+Use publication identifiers and stable locators.
+
+Handle changed book editions.
+
+Revalidate file permissions after restoring on another device.
+
+Do not require a cloud account.
+
+---
+
+# APEX ECOSYSTEM INTEGRATION
+
+## 63. Integration requirements
+
+Integrate compatible Apex applications through approved Apex Core SDK capability contracts.
+
+### Apex PDF Studio
+
+- Open PDF books
+- Process authorized PDF documents
+- Create searchable PDFs
+- Export reading notes
+
+### Apex File Explorer
+
+- Import selected books
+- Open EPUB and PDF files
+- Discover books in authorized folders
+
+### Apex AI Assistant
+
+- Explain selected passages
+- Summarize chapters
+- Generate study material
+
+### Apex Knowledge Base
+
+- Save reusable knowledge
+- Export technical highlights
+- Save code snippets
+
+### Apex Planner
+
+- Reading goals
+- Reading reminders
+- Study sessions
+- Follow-up tasks
+
+### Apex Connect
+
+- Transfer books from Windows
+- Send reading notes to PC
+- Receive authorized publication files
+
+### Apex Vault
+
+- Protect private publications
+- Authorize protected document access
+
+### Apex Automate
+
+- Generate reading reminders
+- Start approved reading workflows
+- Trigger configured backups
+
+### Apex Backup
+
+- Encrypted library backup and restoration
+
+### Apex Launcher
+
+Expose registered commands:
+
+    reader open
+    reader continue
+    reader library
+    reader bookmarks
+    reader favorites
+    reader statistics
+    reader goals
+    reader listen
+    reader search
+    reader import
+
+Do not access other applications' private databases directly.
+
+---
+
+# USER INTERFACE AND DESIGN SYSTEM
+
+## 64. Premium visual identity
+
+Create a sophisticated, calm, elegant book-reading application.
+
+Default application theme:
+
+- Background: #101114
+- Surface: #1C1C20
+- Elevated surface: #252528
+- Primary accent: #E5B978
+- Secondary accent: #A78BFA
+- Primary text: #F5F5F4
+- Secondary text: #A8A29E
+- Border: #343438
+- Success: #22C55E
+- Warning: #F59E0B
+- Error: #EF4444
+
+Default reading theme:
+
+- Paper: #F5ECD9
+- Text: #302820
+- Secondary text: #786B5B
+- Highlight: #F5D76E
+- Page shadow: subtle warm gray
+
+Provide application themes:
+
+- Classic Library
+- Modern Minimal
+- Dark Walnut
+- Midnight AMOLED
+- Royal Gold
+- Nordic
+- Material You
+- Professional White
+- Custom
+
+The application theme must remain independent of the selected book reading theme.
+
+---
+
+## 65. Reader toolbar design
+
+Top toolbar:
+
+- Back
+- Book title
+- Search
+- Bookmark
+- More options
+
+Bottom toolbar:
+
+- Table of contents
+- Progress slider
+- Previous page
+- Next page
+- Typography settings
+- Theme settings
+- Read aloud
+- Highlights
+
+Use bottom sheets for reading settings.
+
+Provide instant preview when changing fonts, margins, spacing and colors.
+
+The user should not have to leave the reading screen to change appearance.
+
+---
+
+## 66. Required application screens
+
+Implement progressively:
+
+1. Splash
+2. Onboarding
+3. Home dashboard
+4. Personal library
+5. Bookshelf
+6. Book import
+7. Folder selection
+8. Import progress
+9. Book details
+10. Metadata editor
+11. Cover editor
+12. Collections
+13. Collection details
+14. PDF reader
+15. EPUB reader
+16. Single-page reader
+17. Dual-page reader
+18. Continuous scroll reader
+19. Reader typography settings
+20. Reading theme selector
+21. Custom reading theme editor
+22. Page-turn animation selector
+23. Gesture configuration
+24. Table of contents
+25. Page thumbnails
+26. Reading navigation
+27. Book search
+28. Global library search
+29. Bookmarks
+30. Bookmark editor
+31. Highlights
+32. Notes
+33. Reading notebook
+34. Dictionary popup
+35. Vocabulary builder
+36. Flashcards
+37. Translation panel
+38. Read-aloud player
+39. Sleep timer
+40. OCR processing
+41. Study mode
+42. Reading journal
+43. Reading statistics
+44. Reading calendar
+45. Reading goals
+46. Achievements
+47. Favorites
+48. Recently read
+49. Completed books
+50. Private library
+51. Duplicate book manager
+52. Archive
+53. Trash
+54. Optional online catalogue
+55. Download manager
+56. Backup
+57. Restore
+58. Apex integrations
+59. Theme gallery
+60. General settings
+61. Privacy settings
+62. Accessibility settings
+63. Diagnostics
+64. About application
+
+Do not create nonfunctional placeholder screens.
+
+---
+
+## 67. Home-screen widgets
+
+Create Android widgets for:
+
+- Continue reading
+- Currently reading book
+- Daily reading goal
+- Recent books
+- Reading streak
+- Favorite books
+- Quick import
+- Reading statistics
+
+Provide privacy-friendly widgets that hide protected book titles and covers.
+
+---
+
+## 68. Accessibility
+
+Implement:
+
+- TalkBack support
+- Accessible reading controls
+- Adjustable UI font size
+- High-contrast themes
+- Reduced motion
+- Large touch targets
+- External keyboard navigation
+- Screen orientation support
+- Dyslexia-friendly font options
+- Text-to-speech
+- Configurable reading ruler
+
+Provide alternatives to gesture-only navigation.
+
+Do not claim complete accessibility for image-only PDF books without text extraction or OCR.
+
+---
+
+# DATABASE ARCHITECTURE
+
+## 69. Room SQLite database
+
+Create entities:
+
+- books
+- book_files
+- book_metadata
+- book_authors
+- authors
+- book_covers
+- collections
+- collection_books
+- book_tags
+- tags
+- reading_positions
+- reading_sessions
+- reading_history
+- reader_preferences
+- book_preferences
+- bookmarks
+- highlights
+- annotations
+- book_notes
+- reading_journal
+- vocabulary_words
+- vocabulary_reviews
+- flashcards
+- reading_goals
+- reading_goal_progress
+- achievements
+- reading_streaks
+- reading_themes
+- custom_fonts
+- authorized_folders
+- import_jobs
+- import_job_items
+- duplicate_candidates
+- ocr_jobs
+- ocr_pages
+- book_search_index
+- download_jobs
+- catalogue_sources
+- archived_books
+- trash_records
+- backup_records
+- synchronization_records
+- security_events
+
+Implement:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Indexes
+- Transactions
+- Reactive queries
+- Full-text search
+- Versioned migrations
+
+Store large book files and page images outside ordinary database rows.
+
+---
+
+## 70. Reading position model
+
+Design a unified position model with format-specific fields.
+
+Suggested properties:
+
+    bookId
+    format
+    resourceHref
+    chapterIndex
+    pageIndex
+    publicationProgression
+    resourceProgression
+    textAnchor
+    epubCfi
+    zoom
+    scrollOffset
+    updatedAt
+
+Use the reader engine's supported locator representation.
+
+Validate stored locations against the currently loaded publication.
+
+When a book has changed, attempt safe recovery using available anchors.
+
+Do not silently jump to an unrelated section.
+
+---
+
+# PROJECT STRUCTURE
+
+## 71. Modular repository
+
+Create the following project structure:
+
+    ApexReader/
+    ├── app/
+    ├── build-logic/
+    ├── gradle/
+    ├── core/
+    │   ├── common/
+    │   ├── model/
+    │   ├── database/
+    │   ├── datastore/
+    │   ├── storage/
+    │   ├── security/
+    │   ├── designsystem/
+    │   ├── sdk-integration/
+    │   └── testing/
+    ├── engine/
+    │   ├── pdf/
+    │   ├── epub/
+    │   ├── pagination/
+    │   ├── rendering/
+    │   ├── pagecurl/
+    │   ├── gestures/
+    │   ├── metadata/
+    │   ├── covers/
+    │   ├── library/
+    │   ├── bookmarks/
+    │   ├── annotations/
+    │   ├── search/
+    │   ├── dictionary/
+    │   ├── speech/
+    │   ├── ocr/
+    │   ├── statistics/
+    │   └── backup/
+    ├── feature/
+    │   ├── onboarding/
+    │   ├── home/
+    │   ├── library/
+    │   ├── bookshelf/
+    │   ├── bookdetails/
+    │   ├── importbooks/
+    │   ├── collections/
+    │   ├── reader/
+    │   ├── readerthemes/
+    │   ├── bookmarks/
+    │   ├── highlights/
+    │   ├── notes/
+    │   ├── vocabulary/
+    │   ├── flashcards/
+    │   ├── readaloud/
+    │   ├── study/
+    │   ├── statistics/
+    │   ├── goals/
+    │   ├── journal/
+    │   ├── catalogue/
+    │   ├── privatelibrary/
+    │   ├── backup/
+    │   ├── integrations/
+    │   └── settings/
+    ├── services/
+    ├── widgets/
+    ├── book-test-fixtures/
+    ├── integration-tests/
+    ├── benchmarks/
+    ├── docs/
+    └── .github/workflows/
+
+Keep module boundaries practical.
+
+Do not create unnecessary empty modules.
+
+---
+
+# SECURITY AND PERFORMANCE
+
+## 72. EPUB security
+
+Treat EPUB publications as untrusted archives.
+
+Protect against:
+
+- ZIP path traversal
+- ZIP decompression bombs
+- Excessive extracted file sizes
+- Malicious HTML
+- Unsafe JavaScript
+- External tracking resources
+- Unsafe hyperlinks
+- XML external entity attacks
+- Malicious fonts
+- Oversized images
+
+Disable external network access by default.
+
+Use bounded archive extraction.
+
+Never execute scripts from imported publications automatically.
+
+---
+
+## 73. PDF security
+
+Treat PDF files as untrusted documents.
+
+Handle:
+
+- Corrupted files
+- Malformed PDF objects
+- Embedded JavaScript
+- Embedded files
+- Unsafe launch actions
+- Excessive page counts
+- Large embedded images
+- Password-protected documents
+- Unsupported encryption
+
+Disable unsafe document actions.
+
+Use maintained parsing and rendering dependencies.
+
+Provide understandable errors without exposing internal stack traces.
+
+---
+
+## 74. Privacy
+
+Implement:
+
+- No advertising SDKs
+- No mandatory analytics
+- Local reading history
+- Optional private reading mode
+- Clear reading history
+- Clear search history
+- Protected book previews
+- Optional biometric application lock
+- Encrypted backups
+
+Do not automatically transmit:
+
+- Book content
+- Reading history
+- Personal notes
+- Highlights
+- Private library information
+
+---
+
+## 75. Performance requirements
+
+Optimize for mid-range Android devices.
+
+Implement:
+
+- Lazy page rendering
+- Adjacent-page prefetching
+- Bounded bitmap caching
+- Thumbnail caching
+- Efficient EPUB pagination
+- Background metadata extraction
+- Incremental indexing
+- Memory-aware image decoding
+- Cancellation
+- Large-file support
+- Smooth gesture handling
+- Battery-aware animation settings
+
+Use a 60 FPS page-turn animation target on capable devices.
+
+Adapt to higher-refresh-rate displays where supported.
+
+Measure frame timing rather than claiming performance without testing.
+
+Provide automatic animation fallback when page-curl rendering is too expensive.
+
+Avoid memory leaks when repeatedly opening and closing books.
+
+---
+
+# TESTING REQUIREMENTS
+
+## 76. Reader test corpus
+
+Create synthetic, public-domain or appropriately licensed test books containing:
+
+- Standard reflowable EPUB
+- EPUB with embedded fonts
+- EPUB with illustrations
+- EPUB with tables
+- EPUB with footnotes
+- EPUB with nested chapters
+- EPUB with Hindi text
+- EPUB with Marathi text
+- Right-to-left EPUB
+- Fixed-layout EPUB
+- Text-based PDF
+- Scanned PDF
+- Password-protected PDF
+- Large technical PDF
+- Mixed-page-size PDF
+- Rotated PDF pages
+- Illustrated PDF
+- Damaged EPUB
+- Damaged PDF
+
+Do not bundle copyrighted sample books without authorization.
+
+---
+
+## 77. Automated tests
+
+Implement tests for:
+
+- Book import
+- Metadata extraction
+- Duplicate detection
+- Cover extraction
+- EPUB spine order
+- EPUB pagination
+- PDF rendering
+- Page navigation
+- Reading position restoration
+- Font-size changes
+- Orientation changes
+- Theme changes
+- Page-turn gesture completion
+- Page-turn cancellation
+- Rapid repeated page turns
+- Bookmark creation
+- Bookmark navigation
+- Highlight persistence
+- Note persistence
+- Full-text search
+- Reading session tracking
+- Reading goal calculations
+- Text-to-speech state management
+- Backup encryption
+- Backup restoration
+- Storage permission revocation
+- Malicious archive handling
+- Database migrations
+
+Test on real Android hardware where available.
+
+---
+
+## 78. Acceptance criteria for realistic page turning
+
+The page-turn feature is complete only when:
+
+- The page follows the dragging finger.
+- Current and adjacent pages show correct content.
+- The animation works in both directions.
+- Partial gestures cancel correctly.
+- Rapid gestures do not skip unintended pages.
+- Reading progress remains correct.
+- Text selection remains functional.
+- Zoomed PDF panning does not accidentally turn pages.
+- Rotation does not corrupt the reading position.
+- EPUB typography changes do not break navigation.
+- Animation performance is measured.
+- Reduced-motion mode works.
+- Low-memory fallback works.
+
+Do not mark this feature complete using only a static visual demonstration.
+
+---
+
+## 79. Continuous integration
+
+Create GitHub Actions workflows for:
+
+- Android Gradle build
+- Kotlin unit tests
+- Android lint
+- Instrumentation test configuration
+- Reader compatibility tests
+- Dependency security scanning
+- Secret scanning
+- APK generation
+- AAB generation
+- Release checksums
+
+Protect release signing credentials.
+
+---
+
+# IMPLEMENTATION ROADMAP
+
+## 80. Development phases
+
+### Phase 0 – Architecture and dependency validation
+
+- Inspect Apex Core SDK.
+- Evaluate PDF engines.
+- Evaluate EPUB engines.
+- Review dependency licences.
+- Create database schema.
+- Establish reader interfaces.
+- Create design system.
+- Prepare test publications.
+
+### Phase 1 – Personal library and PDF reading
+
+- Application navigation
+- Home dashboard
+- Book import
+- Metadata extraction
+- Cover extraction
+- Library
+- Collections
+- PDF reader
+- Basic page navigation
+- Reading progress
+
+### Phase 2 – EPUB reader
+
+- EPUB parsing
+- Reading order
+- Chapter navigation
+- Reflowable pagination
+- Typography settings
+- Reading themes
+- Stable reading position
+
+### Phase 3 – Realistic book experience
+
+- Interactive page curl
+- Book flip
+- Slide transitions
+- Page shadows
+- Paper textures
+- Dual-page layouts
+- Gesture configuration
+- Reduced-motion fallback
+
+### Phase 4 – Reading notebook
+
+- Bookmarks
+- Highlights
+- Notes
+- Annotation persistence
+- Reading notebook
+- Text search
+- Dictionary
+- Vocabulary builder
+
+### Phase 5 – Read aloud and study
+
+- Text-to-speech
+- Audiobook-style player
+- Sleep timer
+- OCR
+- Study mode
+- Flashcards
+- Technical reading mode
+
+### Phase 6 – Reading productivity
+
+- Reading sessions
+- Statistics
+- Goals
+- Streaks
+- Reading journal
+- Widgets
+- Reminders
+
+### Phase 7 – Advanced library
+
+- Private library
+- Duplicate detection
+- Book version management
+- Folder discovery
+- Library export
+- Optional online catalogue
+
+### Phase 8 – Apex integration
+
+- Apex Core SDK
+- Apex PDF Studio
+- Apex File Explorer
+- Apex AI Assistant
+- Apex Planner
+- Apex Connect
+- Apex Vault
+- Apex Knowledge Base
+- Apex Automate
+- Apex Backup
+
+### Phase 9 – Backup and production release
+
+- Encrypted backups
+- Restoration
+- Optional synchronization
+- Security testing
+- Performance optimization
+- Accessibility testing
+- Physical-device testing
+- Documentation
+- Release APK and AAB configuration
+
+Build and test after every phase.
+
+---
+
+## 81. Mandatory implementation rules
+
+1. Build a real native Android application.
+2. Use Kotlin and Jetpack Compose.
+3. Support genuine PDF and EPUB reading.
+4. Do not simulate book contents.
+5. Do not build a website instead of Android.
+6. Implement real book import.
+7. Extract actual book metadata.
+8. Preserve original book files.
+9. Implement realistic page-turning animations.
+10. Provide reliable animation fallbacks.
+11. Maintain stable EPUB reading locations.
+12. Preserve PDF reading position.
+13. Support genuine bookmarks.
+14. Support genuine highlights and annotations.
+15. Implement actual text-to-speech.
+16. Use genuine OCR where implemented.
+17. Support fully offline reading.
+18. Do not require mandatory registration.
+19. Do not require paid APIs.
+20. Do not bypass DRM.
+21. Protect private reading information.
+22. Do not automatically upload books.
+23. Do not hardcode fictional reading statistics.
+24. Respect Android storage restrictions.
+25. Prevent malicious archive extraction.
+26. Handle large books safely.
+27. Provide encrypted backups.
+28. Review dependency licences.
+29. Maintain automated tests.
+30. Do not mark incomplete functionality as finished.
+
+---
+
+## 82. Expected deliverables
+
+Generate:
+
+- Complete Android Studio project
+- Kotlin source code
+- Jetpack Compose UI
+- Gradle configuration
+- AndroidManifest configuration
+- PDF reading engine
+- EPUB reading engine
+- Page pagination engine
+- Realistic page-turn animation engine
+- Reader gesture system
+- Personal bookshelf
+- Library management
+- Collections
+- Book import manager
+- Metadata extraction
+- Book cover extraction
+- Bookmarks
+- Highlights
+- Notes
+- Reading notebook
+- Text search
+- Dictionary integration
+- Vocabulary manager
+- Text-to-speech player
+- Sleep timer
+- Reading themes
+- Custom typography
+- Reading statistics
+- Reading goals
+- Reading journal
+- Private library
+- Encrypted backup and restore
+- Apex integration adapters
+- Room database
+- Database migrations
+- Automated tests
+- Reader test fixtures
+- GitHub Actions workflows
+- README
+- Architecture documentation
+- Dependency documentation
+- Reader compatibility matrix
+- Security documentation
+- APK build instructions
+- AAB build instructions
+
+---
+
+## 83. Required initial planning output
+
+Before implementing the application, produce:
+
+1. Complete system architecture.
+2. Dependency compatibility assessment.
+3. PDF rendering engine comparison.
+4. EPUB reading engine comparison.
+5. Library licensing assessment.
+6. PDF and EPUB capability matrix.
+7. Page-turn animation architecture.
+8. Page-curl rendering algorithm.
+9. Page caching strategy.
+10. EPUB pagination strategy.
+11. Reading position persistence strategy.
+12. Bookmark and highlight anchoring strategy.
+13. Text-to-speech architecture.
+14. Library database ER diagram.
+15. Android storage permission strategy.
+16. Application navigation graph.
+17. UI design system.
+18. Memory management strategy.
+19. Security threat model.
+20. Testing strategy.
+21. Implementation roadmap.
+22. Acceptance criteria.
+
+After completing the initial planning:
+
+- Create the actual project files.
+- Implement Phase 0 and Phase 1.
+- Run the Gradle build if the environment supports it.
+- Run available tests.
+- Correct compilation errors.
+- Maintain a persistent DEVELOPMENT_PROGRESS.md file.
+- Maintain a KNOWN_LIMITATIONS.md file.
+- Maintain a DEPENDENCIES.md file.
+
+If Gemini AI Studio cannot compile native Android projects in its environment, generate the complete Android Studio-compatible source code and provide exact local Windows build instructions instead.
+
+Do not claim that an APK was generated unless a build actually succeeded.
+
+Report all verified and unverified functionality separately.
+
+Continue development phase by phase.
+
+The final result must be a complete, professional, offline-first Android book reader providing realistic physical-book-like page turning, a beautiful personal library and a highly customizable reading experience comparable to leading dedicated eBook reader applications.
